@@ -60,19 +60,28 @@ p{margin:0}.mut{color:var(--mut)}.wrap{max-width:1200px;margin:0 auto;padding-in
 .top nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
 .top nav a{color:var(--mut);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;white-space:nowrap}
 .top nav a:hover{color:var(--ink);background:var(--line)}
+.tag{font-size:13px;color:var(--mut);line-height:1.25;max-width:200px;padding-left:12px;border-left:1px solid var(--line)}
+@media(max-width:520px){.tag{display:none}}
 @media(max-width:820px){.top nav{display:none}.top .btn{margin-left:auto}}
 </style>
 <header class="top"><div class="wrap">
- <a href="#" aria-label="ASK, на початок"><svg width="96" height="35"><use href="#logo"/></svg></a>
+ <a href="#" aria-label="ASK, на початок" style="display:flex;align-items:center;gap:12px;text-decoration:none"><svg width="96" height="35" style="flex:none"><use href="#logo"/></svg><span class="tag">аналітика для будівельних компаній</span></a>
  <nav aria-label="Розділи"><a href="#ekran">Що на екрані</a><a href="#kabinety">Кабінети</a><a href="#stadii">Стадії</a><a href="#oblik">Поруч з обліком</a></nav>
  <a class="btn main" href="#kontakt">Подивитися наживо</a>
 </div></header>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,80px)}
-.hero h1{font-size:clamp(38px,5.4vw,64px);letter-spacing:-.01em}
-.hero .lead{margin-top:20px}.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hint{margin-top:16px;font-size:13px}.hint kbd{font:600 12px var(--f);padding:2px 8px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--solid)}
+.hero h1{font-size:clamp(34px,4.4vw,54px);letter-spacing:-.01em}
+.eyebrow{font-size:15px;font-weight:600;color:var(--acct);margin-bottom:14px}
+.hero .lead{margin-top:18px}.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.facts li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.facts b{font-size:13px;font-weight:600;color:var(--mut);padding-top:2px}
+@media(max-width:420px){.facts li{grid-template-columns:1fr;gap:2px}}
+.mlabel{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 10px 4px}
+.hint{margin-top:12px;font-size:13px;text-align:right}
+@media(pointer:coarse){.hint{display:none}}.hint kbd{font:600 12px var(--f);padding:2px 8px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--solid)}
 .mock{padding:18px;border-radius:22px}
 .mh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .mh b{font-size:20px}.mh .chip{margin-left:auto}
@@ -95,12 +104,19 @@ p{margin:0}.mut{color:var(--mut)}.wrap{max-width:1200px;margin:0 auto;padding-in
 <main>
 <section class="wrap hero">
  <div>
-  <h1>ASK. Стан компанії на&nbsp;одному екрані.</h1>
-  <p class="lead mut">Гроші, об'єкти, тендери й постачання будівельної компанії зібрані в одному місці для директора. Не звіт на п'ятницю, а стан на цю хвилину.</p>
-  <div class="cta"><a class="btn main" href="#kontakt">Подивитися ASK наживо</a><a class="btn" href="#ekran">Що на екрані</a></div>
-  <p class="hint mut" id="hint">На ПК затисніть <kbd>Пробіл</kbd>, і цифри на екрані сховаються. Зручно, коли поруч стороння людина.</p>
+  <p class="eyebrow">ASK. Стан компанії на одному екрані.</p>
+  <h1>Аналітика для директора будівельної компанії</h1>
+  <p class="lead mut">ASK бере дані з вашого обліку й робочих таблиць і показує на одному екрані гроші, об'єкти, тендери й постачання. Відкрили, і за хвилину видно, що потребує вашого рішення сьогодні.</p>
+  <ul class="facts">
+   <li><b>Для кого</b><span>Будівельні компанії з кількома об'єктами одночасно</span></li>
+   <li><b>Звідки дані</b><span>Облік і ваші таблиці. ASK нічого в них не змінює</span></li>
+   <li><b>Де працює</b><span>У браузері на ПК і телефоні, без встановлення</span></li>
+  </ul>
+  <div class="cta"><a class="btn main" href="#kontakt">Подивитися ASK наживо</a><a class="btn" href="#ekran">Як це працює</a></div>
  </div>
- <figure class="glass mock" id="mock" style="margin:0" aria-label="Приклад екрана директора">
+ <figure class="mockwrap" style="margin:0">
+ <p class="mlabel">Так виглядає екран директора в ASK</p>
+ <div class="glass mock" id="mock" aria-label="Приклад екрана директора">
   <div class="mh"><svg width="30" height="30"><use href="#mark"/></svg><div><b>Директор · огляд</b><div class="mut" style="font-size:12px">Оновлено 10.12 о 12:15</div></div><span class="chip wa"><svg width="11" height="11"><use href="#s-wa"/></svg>Є що вирішити</span></div>
   <div class="kpis">
    <div class="kpi" style="--c:var(--m1)"><small>Гроші на рахунках</small><div class="v num">4,82 млн ₴</div><div class="bar"><i style="width:68%"></i></div><p>Вистачає до 19.12</p></div>
@@ -113,7 +129,9 @@ p{margin:0}.mut{color:var(--mut)}.wrap{max-width:1200px;margin:0 auto;padding-in
    <div class="row"><span class="o"></span><span>ЖК «Садова»: виконано 64 % робіт</span><em>в роботі</em></div>
    <div class="row"><span class="o"></span><span>Склад на Промисловій: поставка арматури</span><em>12.12</em></div>
   </div>
-  <figcaption class="sample mut">Приклад екрана. Усі назви й цифри вигадані.</figcaption>
+  <p class="sample mut">Приклад з вигаданими назвами й цифрами.</p>
+ </div>
+ <p class="hint mut" id="hint">Затисніть <kbd>Пробіл</kbd>, і цифри сховаються. Зручно, коли поруч стороння людина.</p>
  </figure>
 </section>
 
@@ -284,7 +302,6 @@ const typing=t=>t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test
 addEventListener('keydown',e=>{if(e.code!=='Space'||!inView||typing(e.target))return;e.preventDefault();mock.classList.add('frost')});
 addEventListener('keyup',e=>{if(e.code==='Space')mock.classList.remove('frost')});
 addEventListener('blur',()=>mock.classList.remove('frost'));
-if(matchMedia('(pointer:coarse)').matches)document.getElementById('hint').hidden=true;
 
 const dc=document.getElementById('dc'),b=dc.querySelector('button'),more=document.getElementById('more');
 b.addEventListener('click',()=>{const o=dc.classList.toggle('open');b.setAttribute('aria-expanded',o);more.textContent=o?'Згорнути':'Показати платежі'});
